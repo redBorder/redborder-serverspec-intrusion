@@ -24,7 +24,9 @@ describe "Checking packages for #{pkg}..." do
 end
 
 # One systemd instance per configured interface: /etc/redborder-flow-agent/<iface>.yaml
+# Only files named after a network interface: the cookbook also keeps ja4_signatures.yaml in this dir
 ifaces = command("ls #{config_dir}/*.yaml 2>/dev/null").stdout.split.map { |f| File.basename(f, '.yaml') }
+ifaces &= command('ls /sys/class/net').stdout.split
 ifaces.each do |iface|
   describe service("#{service_name}@#{iface}") do
     it { should be_enabled }
