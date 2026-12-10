@@ -54,7 +54,7 @@ describe 'Services defined in the registered manager' do
         "http2k.#{cdomain}",
         "erchef.#{cdomain}",
         "s3.#{cdomain}",
-        "f2k.#{cdomain}",
+        "redborder-netflow2kafka.#{cdomain}",
         "kafka.#{cdomain}"
       ].each do |name|
         expect(line).to include(name)
